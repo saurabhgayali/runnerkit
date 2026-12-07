@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RunnerKit Job Schema",
+  "description": "Base schema for all RunnerKit job types",
+  "type": "object",
+  "properties": {
+    "job_id": {
+      "type": "string",
+      "description": "Unique job identifier",
+      "pattern": "^[a-z0-9-]{8,36}$"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Session this job belongs to",
+      "pattern": "^[a-z0-9-]{8,36}$"
+    },
+    "job_type": {
+      "type": "string",
+      "description": "Type of job to execute",
+      "enum": [
+        "bootstrap_runtime",
+        "run_llm_task",
+        "run_script",
+        "inspect_repository",
+        "modify_repository",
+        "build_release",
+        "run_webapp_preview",
+        "process_build_seed",
+        "save_example",
+        "checkpoint_project",
+        "resume_project"
+      ]
+    },
+    "runner_preference": {
+      "type": "string",
+      "description": "Preferred runner type",
+      "enum": [
+        "cpu_only",
+        "gpu_auto",
+        "gpu_only"
+      ],
+      "default": "cpu_only"
+    },
+    "model_id": {
+      "type": "string",
+      "description": "Model to use (optional, uses default if omitted)"
+    },
+    "timeout_seconds": {
+      "type": "integer",
+      "description": "Job timeout in seconds (GitHub Actions max 21600)",
+      "minimum": 60,
+      "maximum": 21600,
+      "default": 3600
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the job was created"
+    },
+    "requested_by": {
+      "type": "string",
+      "description": "GitHub username who requested the job"
+    }
+  },
+  "required": [
+    "job_id",
+    "session_id",
+    "job_type",
+    "created_at",
+    "requested_by"
+  ],
+  "additionalProperties": true
+}

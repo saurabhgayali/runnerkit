@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RunnerKit - Main Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 0;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar h1 {
+            font-size: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+        
+        .sidebar-section h2 {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #bdc3c7;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .sidebar-item {
+            padding: 10px 12px;
+            cursor: pointer;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .sidebar-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(2px);
+        }
+        
+        .sidebar-item.active {
+            background: #3498db;
+            font-weight: 600;
+        }
+        
+        .sidebar-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 15px 0;
+        }
+        
+        .main {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .header h2 {
+            font-size: 24px;
+            color: #2c3e50;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .header-actions button {
+            padding: 8px 16px;
+            border: 1px solid #e0e0e0;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .header-actions button:hover {
+            background: #f5f5f5;
+            border-color: #3498db;
+            color: #3498db;
+        }
+        
+        .content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .welcome-section {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .welcome-section h1 {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .welcome-section p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .feature-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+            border-color: #3498db;
+        }
+        
+        .feature-card h3 {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .feature-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .status-banner {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 6px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            color: #155724;
+        }
+        
+        .coming-soon {
+            background: #e2e3e5;
+            color: #383d41;
+            border: 1px solid #d6d8db;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h1>🚀 RunnerKit</h1>
+            
+            <div class="sidebar-section">
+                <h2>Workspace</h2>
+                <div class="sidebar-item active">📌 Dashboard</div>
+                <div class="sidebar-item">💬 Chat</div>
+                <div class="sidebar-item">📚 Examples</div>
+                <div class="sidebar-item">📁 Projects</div>
+            </div>
+            
+            <div class="sidebar-divider"></div>
+            
+            <div class="sidebar-section">
+                <h2>Execute</h2>
+                <div class="sidebar-item">⚡ Quick Task</div>
+                <div class="sidebar-item">🔨 Build Release</div>
+                <div class="sidebar-item">🌐 Web Preview</div>
+                <div class="sidebar-item">📊 Repository Analysis</div>
+            </div>
+            
+            <div class="sidebar-divider"></div>
+            
+            <div class="sidebar-section">
+                <h2>Admin</h2>
+                <div class="sidebar-item">⚙️ Settings</div>
+                <div class="sidebar-item">📦 Models</div>
+                <div class="sidebar-item">📊 Resources</div>
+                <div class="sidebar-item">🔐 Security</div>
+            </div>
+        </aside>
+        
+        <div class="main">
+            <header class="header">
+                <h2>Dashboard</h2>
+                <div class="header-actions">
+                    <button>📖 Docs</button>
+                    <button id="settings-btn">⚙️ Settings</button>
+                </div>
+            </header>
+            
+            <div class="content">
+                <div class="welcome-section">
+                    <div class="status-banner">
+                        ✅ RunnerKit bootstrap complete! You can now start building.
+                    </div>
+                    
+                    <h1>Welcome to RunnerKit</h1>
+                    <p>
+                        A browser-operated, GitHub Actions-powered development environment. 
+                        Use natural language to run code, build applications, and manage projects.
+                    </p>
+                    
+                    <h2 style="font-size: 20px; color: #2c3e50; margin-top: 30px; margin-bottom: 20px;">
+                        Get Started
+                    </h2>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h3>💬 Chat Interface</h3>
+                            <p>
+                                Use natural language to request tasks. 
+                                The bootstrap model interprets your requests and executes them.
+                            </p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3>📚 Examples Library</h3>
+                            <p>
+                                Browse reusable Build-Seeds, personal apps, and utility examples. 
+                                Load any prompt directly into chat.
+                            </p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3>🔨 Build Projects</h3>
+                            <p>
+                                Provide a Build-Seed specification and RunnerKit creates your project 
+                                in manageable phases with automatic checkpointing.
+                            </p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3>⚡ Execute Tasks</h3>
+                            <p>
+                                Run Python, Node.js, shell scripts, and supported tools on disposable 
+                                GitHub Actions runners.
+                            </p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3>📦 Model Management</h3>
+                            <p>
+                                The default Qwen3.5-2B model bootstraps the environment. 
+                                Install larger models for complex tasks.
+                            </p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3>💾 Persistence</h3>
+                            <p>
+                                Sessions, projects, and checkpoints are persisted to your repository. 
+                                Resume work from any device.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <h2 style="font-size: 20px; color: #2c3e50; margin-top: 40px; margin-bottom: 20px;">
+                        Current Status
+                    </h2>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h3>✅ Bootstrap Runtime</h3>
+                            <p>
+                                Qwen3.5-2B Instruct (Q4_K_M) installed and verified on GitHub Actions runners.
+                            </p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3>✅ GitHub Integration</h3>
+                            <p>
+                                Full GitHub REST API integration for dispatch, status, logs, and content operations.
+                            </p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3>🔄 Coming Soon <span class="coming-soon">Phase 3</span></h3>
+                            <p>
+                                Chat interface, session management, and persistence layer.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Main application state
+        window.runnerkit = {
+            initialized: false,
+            repository: {
+                owner: sessionStorage.getItem('repo-owner') || '',
+                name: sessionStorage.getItem('repo-name') || ''
+            },
+            pat: sessionStorage.getItem('github-pat') || '',
+            
+            init() {
+                // Check if user is authenticated
+                if (!this.pat || !this.repository.owner || !this.repository.name) {
+                    console.warn('RunnerKit: PAT not found in session. User may need to authenticate.');
+                    this.showAuthPrompt();
+                } else {
+                    this.initialized = true;
+                    this.onReady();
+                }
+            },
+            
+            showAuthPrompt() {
+                // In a real implementation, redirect to login/bootstrap
+                console.log('Authentication required');
+            },
+            
+            onReady() {
+                console.log('RunnerKit initialized for:', this.repository);
+                this.setupEventListeners();
+            },
+            
+            setupEventListeners() {
+                document.getElementById('settings-btn')?.addEventListener('click', () => {
+                    alert('Settings panel coming in Phase 3');
+                });
+            }
+        };
+        
+        // Initialize on load
+        window.addEventListener('load', () => {
+            window.runnerkit.init();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+name: Bootstrap Runtime
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_id:
+        description: 'Model identifier (e.g., Qwen/Qwen3.5-2B)'
+        required: false
+        default: 'Qwen/Qwen3.5-2B'
+        type: string
+      quantization:
+        description: 'Model quantization (Q4_K_M, Q5_K_M, etc.)'
+        required: false
+        default: 'Q4_K_M'
+        type: string
+      context_tokens:
+        description: 'Initial context window size'
+        required: false
+        default: '8192'
+        type: string
+
+jobs:
+  bootstrap:
+    name: Bootstrap Qwen3.5-2B Runtime
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    
+    permissions:
+      contents: read
+      actions: read
+      packages: read
+    
+    env:
+      MODEL_ID: ${{ inputs.model_id }}
+      MODEL_QUANTIZATION: ${{ inputs.quantization }}
+      CONTEXT_TOKENS: ${{ inputs.context_tokens }}
+      GITHUB_WORKSPACE: ${{ github.workspace }}
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      
+      - name: Set up environment
+        run: |
+          echo "Starting bootstrap for ${{ env.MODEL_ID }} (${{ env.MODEL_QUANTIZATION }})"
+          mkdir -p "${{ github.workspace }}/logs"
+          df -h
+          free -h
+      
+      - name: Run bootstrap script
+        id: bootstrap
+        run: |
+          chmod +x ./runner/runtime/bootstrap/bootstrap.sh
+          ./runner/runtime/bootstrap/bootstrap.sh 2>&1 | tee "${{ github.workspace }}/logs/bootstrap.log"
+        continue-on-error: true
+      
+      - name: Upload bootstrap logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bootstrap-logs
+          path: |
+            ${{ github.workspace }}/logs/bootstrap.log
+            ${{ github.workspace }}/bootstrap_report.md
+          retention-days: 30
+      
+      - name: Check bootstrap status
+        if: steps.bootstrap.outcome == 'failure'
+        run: |
+          echo "⚠️ Bootstrap encountered errors. Review the logs above."
+          exit 1
+      
+      - name: Post-bootstrap verification
+        if: success()
+        run: |
+          echo "✅ Bootstrap completed successfully"
+          echo ""
+          echo "System Information:"
+          uname -a
+          echo ""
+          echo "Available resources:"
+          df -h "${{ github.workspace }}"
+          free -h
+          echo ""
+          echo "Model status:"
+          test -f "${{ github.workspace }}/.cache/models/Qwen3.5-2B-Q4_K_M.gguf" && echo "✓ Model file present" || echo "✗ Model file not found"
+          echo ""
+          echo "Next steps:"
+          echo "1. Review bootstrap_report.md artifact"
+          echo "2. Run verification tests"
+          echo "3. Configure GitHub Pages to use runner/index.html"

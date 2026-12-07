@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Bootstrap Workflow Input Schema",
+  "description": "Validation schema for RunnerKit bootstrap workflow dispatch inputs",
+  "type": "object",
+  "properties": {
+    "model_id": {
+      "type": "string",
+      "description": "Model identifier (e.g., Qwen/Qwen3.5-2B)",
+      "default": "Qwen/Qwen3.5-2B",
+      "examples": [
+        "Qwen/Qwen3.5-2B",
+        "mistralai/Mistral-7B-Instruct-v0.1",
+        "meta-llama/Llama-2-7b-hf"
+      ]
+    },
+    "quantization": {
+      "type": "string",
+      "description": "Model quantization format (GGUF quantization level)",
+      "default": "Q4_K_M",
+      "enum": [
+        "Q2_K",
+        "Q3_K_S",
+        "Q3_K_M",
+        "Q3_K_L",
+        "Q4_K_S",
+        "Q4_K_M",
+        "Q5_K_S",
+        "Q5_K_M",
+        "Q6_K",
+        "Q8_0"
+      ]
+    },
+    "context_tokens": {
+      "type": "integer",
+      "description": "Initial context window size (tokens)",
+      "default": 8192,
+      "minimum": 1024,
+      "maximum": 32768,
+      "examples": [
+        4096,
+        8192,
+        16384,
+        32768
+      ]
+    }
+  },
+  "required": [
+    "model_id",
+    "quantization"
+  ],
+  "additionalProperties": false
+}
